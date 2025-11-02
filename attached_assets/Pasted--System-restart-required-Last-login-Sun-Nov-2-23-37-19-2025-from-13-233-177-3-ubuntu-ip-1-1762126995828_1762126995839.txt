@@ -1,0 +1,152 @@
+*** System restart required ***
+Last login: Sun Nov  2 23:37:19 2025 from 13.233.177.3
+ubuntu@ip-172-31-15-13:~$ cd Fallowl
+ubuntu@ip-172-31-15-13:~/Fallowl$ git checkout main
+git pull origin main
+Already on 'main'
+Your branch is up to date with 'origin/main'.
+From https://github.com/demonflare/Fallowl
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+ubuntu@ip-172-31-15-13:~/Fallowl$ npm install
+
+up to date, audited 573 packages in 4s
+
+74 packages are looking for funding
+  run `npm fund` for details
+
+12 vulnerabilities (3 low, 7 moderate, 1 high, 1 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+ubuntu@ip-172-31-15-13:~/Fallowl$ npm run build
+
+> rest-express@1.0.0 build
+> vite build && esbuild server/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist
+
+NODE_ENV=production is not supported in the .env file. Only NODE_ENV=development is supported to create a development build of your project. If you need to set process.env.NODE_ENV, you can set it in the Vite config instead.
+vite v5.4.19 building for production...
+✓ 2868 modules transformed.
+../dist/public/index.html                                          1.64 kB │ gzip:   0.82 kB
+../dist/public/assets/FallOwl_logo_1759278988195-Cw6vaA9i.png     11.84 kB
+../dist/public/assets/FallOwl_logo_1759339763714-DBNsIePy.png     14.35 kB
+../dist/public/assets/index-CIQ9ZPSM.css                         108.26 kB │ gzip:  17.00 kB
+../dist/public/assets/index-D3uI7aTg.js                        1,483.66 kB │ gzip: 384.32 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 14.73s
+▲ [WARNING] Duplicate member "getCallByTwilioSid" in class body [duplicate-class-member]
+
+    server/storage.ts:2265:8:
+      2265 │   async getCallByTwilioSid(callSid: string): Promise<Call | null> {
+           ╵         ~~~~~~~~~~~~~~~~~~
+
+  The original member "getCallByTwilioSid" is here:
+
+    server/storage.ts:2193:8:
+      2193 │   async getCallByTwilioSid(twilioCallSid: string): Promise<Call | undefined> {
+           ╵         ~~~~~~~~~~~~~~~~~~
+
+1 warning
+
+  dist/index.js  521.0kb
+
+⚡ Done in 66ms
+ubuntu@ip-172-31-15-13:~/Fallowl$ pm2 restart all
+Use --update-env to update environment variables
+[PM2] Applying action restartProcessId on app [all](ids: [ 0 ])
+[PM2] [Fallowl](0) ✓
+┌────┬────────────┬─────────────┬─────────┬─────────┬──────────┬────────┬──────┬───────────┬──────────┬──────────┬──────────┬──────────┐
+│ id │ name       │ namespace   │ version │ mode    │ pid      │ uptime │ ↺    │ status    │ cpu      │ mem      │ user     │ watching │
+├────┼────────────┼─────────────┼─────────┼─────────┼──────────┼────────┼──────┼───────────┼──────────┼──────────┼──────────┼──────────┤
+│ 0  │ Fallowl    │ default     │ 0.39.7  │ fork    │ 115216   │ 0s     │ 6    │ online    │ 0%       │ 45.7mb   │ ubuntu   │ disabled │
+└────┴────────────┴─────────────┴─────────┴─────────┴──────────┴────────┴──────┴───────────┴──────────┴──────────┴──────────┴──────────┘
+ubuntu@ip-172-31-15-13:~/Fallowl$ pm2 logs
+[TAILING] Tailing last 15 lines for [all] processes (change the value with --lines option)
+/home/ubuntu/.pm2/pm2.log last 15 lines:
+PM2        | 2025-11-02T23:30:07: PM2 log: pid=112949 msg=failed to kill - retrying in 100ms
+PM2        | 2025-11-02T23:30:07: PM2 log: App [Fallowl:0] exited with code [0] via signal [SIGINT]
+PM2        | 2025-11-02T23:30:07: PM2 log: pid=112949 msg=process killed
+PM2        | 2025-11-02T23:30:07: PM2 log: App [Fallowl:0] starting in -fork mode-
+PM2        | 2025-11-02T23:30:07: PM2 log: App [Fallowl:0] online
+PM2        | 2025-11-02T23:38:10: PM2 log: Stopping app:Fallowl id:0
+PM2        | 2025-11-02T23:38:10: PM2 log: App [Fallowl:0] exited with code [0] via signal [SIGINT]
+PM2        | 2025-11-02T23:38:10: PM2 log: pid=113772 msg=process killed
+PM2        | 2025-11-02T23:38:10: PM2 log: App [Fallowl:0] starting in -fork mode-
+PM2        | 2025-11-02T23:38:10: PM2 log: App [Fallowl:0] online
+PM2        | 2025-11-02T23:42:23: PM2 log: Stopping app:Fallowl id:0
+PM2        | 2025-11-02T23:42:23: PM2 log: App [Fallowl:0] exited with code [0] via signal [SIGINT]
+PM2        | 2025-11-02T23:42:23: PM2 log: pid=114491 msg=process killed
+PM2        | 2025-11-02T23:42:23: PM2 log: App [Fallowl:0] starting in -fork mode-
+PM2        | 2025-11-02T23:42:23: PM2 log: App [Fallowl:0] online
+
+/home/ubuntu/.pm2/logs/Fallowl-error.log last 15 lines:
+0|Fallowl  |     at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)
+0|Fallowl  | Error: getaddrinfo EAI_AGAIN undefined
+0|Fallowl  |     at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)
+0|Fallowl  | Error: getaddrinfo EAI_AGAIN undefined
+0|Fallowl  |     at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)
+0|Fallowl  | Error: getaddrinfo EAI_AGAIN undefined
+0|Fallowl  |     at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)
+0|Fallowl  | Error: getaddrinfo EAI_AGAIN undefined
+0|Fallowl  |     at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)
+0|Fallowl  | Error: getaddrinfo EAI_AGAIN undefined
+0|Fallowl  |     at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)
+0|Fallowl  | Error: getaddrinfo EAI_AGAIN undefined
+0|Fallowl  |     at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)
+0|Fallowl  | ⚠️  ENCRYPTION_KEY not set. Using generated key for this session.
+0|Fallowl  | ⚠️  Set ENCRYPTION_KEY environment variable for production use.
+
+/home/ubuntu/.pm2/logs/Fallowl-out.log last 15 lines:
+0|Fallowl  |    Voice URL: https://app.fallowl.com/api/twilio/voice
+0|Fallowl  |    Status Callback: https://app.fallowl.com/api/twilio/status
+0|Fallowl  |    SMS URL: https://app.fallowl.com/api/twilio/sms
+0|Fallowl  |    REPLIT_DOMAINS: not set
+0|Fallowl  |    REPLIT_DEV_DOMAIN: not set
+0|Fallowl  | 
+0|Fallowl  | 📊 Webhook Verification Summary:
+0|Fallowl  |    ✅ Verified (already correct): 0
+0|Fallowl  |    🔄 Updated (fixed): 0
+0|Fallowl  |    ⚠️  Missing (no TwiML app): 0
+0|Fallowl  |    ❌ Errors: 0
+0|Fallowl  |    ⏭️  Skipped (no Twilio configured): 5
+0|Fallowl  | 
+0|Fallowl  | ✅ WebSocket server initialized on path /ws
+0|Fallowl  | 11:42:48 PM [express] serving on port 5000
+
+0|Fallowl  | 11:42:59 PM [express] POST /api/auth/auth0-session 500 in 14ms :: {"message":"getaddrinfo EAI_AGAIN undefined"}
+0|Fallowl  | Error: getaddrinfo EAI_AGAIN undefined
+0|Fallowl  |     at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)
+0|Fallowl  | 11:42:59 PM [express] GET /api/calls 500 in 7ms :: {"message":"getaddrinfo EAI_AGAIN undefined"}
+0|Fallowl  | 11:42:59 PM [express] GET /api/messages 500 in 6ms :: {"message":"getaddrinfo EAI_AGAIN undefined"}
+0|Fallowl  | Error: getaddrinfo EAI_AGAIN undefined
+0|Fallowl  |     at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)
+0|Fallowl  | Error: getaddrinfo EAI_AGAIN undefined
+0|Fallowl  |     at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)
+0|Fallowl  | 11:42:59 PM [express] GET /api/twilio/status 500 in 9ms :: {"message":"getaddrinfo EAI_AGAIN undefined"}
+0|Fallowl  | 11:42:59 PM [express] GET /api/contacts 500 in 7ms :: {"message":"getaddrinfo EAI_AGAIN undefined"}
+0|Fallowl  | Error: getaddrinfo EAI_AGAIN undefined
+0|Fallowl  |     at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)
+0|Fallowl  | Error: getaddrinfo EAI_AGAIN undefined
+0|Fallowl  |     at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)
+0|Fallowl  | 11:42:59 PM [express] GET /api/recordings 500 in 7ms :: {"message":"getaddrinfo EAI_AGAIN undefined"}
+0|Fallowl  | Error: getaddrinfo EAI_AGAIN undefined
+0|Fallowl  |     at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)
+0|Fallowl  | 11:42:59 PM [express] GET /api/user/twilio/status 500 in 3ms :: {"message":"getaddrinfo EAI_AGAIN undefined"}
+0|Fallowl  | Error: getaddrinfo EAI_AGAIN undefined
+0|Fallowl  |     at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)
+0|Fallowl  | 11:42:59 PM [express] GET /api/voicemails 500 in 4ms :: {"message":"getaddrinfo EAI_AGAIN undefined"}
+0|Fallowl  | Error: getaddrinfo EAI_AGAIN undefined
+0|Fallowl  |     at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)
+0|Fallowl  | 🔌 New WebSocket connection
+0|Fallowl  | ✅ WebSocket client registered for user 27
+0|Fallowl  | 🔌 New WebSocket connection
+0|Fallowl  | ✅ WebSocket client registered for user 27
